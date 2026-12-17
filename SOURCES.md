@@ -9,7 +9,7 @@ teach the same idea and where they disagree.
 | --- | --- | --- | --- | --- |
 | [tinyrenderer](https://haqr.eu/tinyrenderer/) (Sokolov) | Software rasterizer, every pixel by hand | C++ | Shortest path to a full renderer you understand line by line | Little formal math; terse explanations |
 | [Computer Graphics from Scratch](https://gabrielgambetta.com/computer-graphics-from-scratch/) (Gambetta) | Software raytracer *and* rasterizer | Pseudocode | Language-agnostic theory, gentle math, raytracing and rasterization side by side | Stops before textures-on-GPU and real engines |
-| [Scratchapixel](https://www.scratchapixel.com/) | Software, math-heavy | C++ | Deep derivations (barycentrics, perspective-correct interpolation, matrices) | Long; easy to get lost in |
+| [Scratchapixel](https://scratchapixel.com/) | Software, math-heavy | C++ | Deep derivations (barycentrics, perspective-correct interpolation, matrices) | Long; easy to get lost in |
 | [LearnOpenGL](https://learnopengl.com/) | GPU via OpenGL | C++ / GLSL | How the real GPU pipeline is driven: buffers, shaders, state | Rasterization, clipping and depth testing happen inside the driver |
 | [Catlike Coding: Rendering](https://catlikecoding.com/unity/tutorials/rendering/) | GPU inside Unity | C# / HLSL | How an engine organises rendering: matrices, shaders, lighting models, render pipelines | Both the rasterizer and much of the GPU API |
 | [GAMES101](https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html) (Lingqi Yan) | University lecture course | C++ assignments | Rigorous theory with lectures and exercises | Hours of lecture per topic |

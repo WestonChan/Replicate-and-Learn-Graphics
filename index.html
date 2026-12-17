@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Graphics pipeline from scratch</title>
-<meta name="claude:search" content="Course map for learning the 3D graphics pipeline by rebuilding it from scratch in the browser. Part 1 is a software rasterizer that writes pixels by hand, following the tinyrenderer course; Part 2 moves the same pipeline onto the GPU with WebGL2. Lists every lesson with its status.">
+<meta name="claude:search" content="Course map for learning the 3D graphics pipeline by rebuilding it from scratch in the browser. Part 1 is a software rasterizer that writes pixels by hand, drawing on tinyrenderer, Computer Graphics from Scratch and Scratchapixel; Part 2 moves the same pipeline onto the GPU with WebGL2. Lists every lesson with its status.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Space+Grotesk:wght@600&display=swap">
 <link rel="stylesheet" href="lib/style.css">
 </head>
@@ -15,7 +15,8 @@
     <div>
       <h1>Build the graphics pipeline by hand, then hand it to the GPU</h1>
       <p>Every 3D image goes through the same steps: take triangles, move them in front of a camera, project them onto a flat screen, decide which pixels each covers, keep the nearest one, and colour it. GPUs do this in hardware, which hides how it works.</p>
-      <p><strong>Part 1</strong> rebuilds those steps in plain JavaScript, writing every pixel ourselves, following Dmitry Sokolov's <a href="https://haqr.eu/tinyrenderer/">tinyrenderer</a>, the course most people recommend for this. <strong>Part 2</strong> then does the same things with WebGL2, so each GPU feature maps onto something you already built.</p>
+      <p><strong>Part 1</strong> rebuilds those steps by hand, writing every pixel ourselves. <strong>Part 2</strong> does the same things on the GPU with WebGL2, so each GPU feature maps onto something you already built.</p>
+      <p>Each lesson follows whichever well-known course explains that idea best (<a href="https://haqr.eu/tinyrenderer/">tinyrenderer</a>, <a href="https://gabrielgambetta.com/computer-graphics-from-scratch/">Computer Graphics from Scratch</a>, <a href="https://scratchapixel.com/">Scratchapixel</a>, <a href="https://catlikecoding.com/unity/tutorials/rendering/">Catlike Coding</a>, <a href="https://learnopengl.com/">LearnOpenGL</a>) and compares how the others teach it. The focus is the theory, so it carries over to any language or API.</p>
       <p class="note">Each lesson only uses ideas from earlier lessons. New ideas are listed at the end of each one and recorded in the learning log.</p>
     </div>
     <div>
@@ -29,31 +30,36 @@
 <script>
 {
 const p1 = [
+  ['Foundations (if needed)', 'Pixels, colour, vectors'],
   ['Drawing a line', 'Framebuffers, interpolation, Bresenham, wireframe', 'lessons/01-lines/index.html'],
-  ['Filling a triangle', 'Scanline and bounding-box rasterization'],
-  ['Barycentric coordinates', 'Inside tests, blending values across a triangle'],
-  ['Hidden surfaces', 'The z-buffer'],
-  ['A naive camera', 'Perspective by dividing by depth'],
-  ['A real camera', 'Matrices, homogeneous coordinates, look-at, viewport'],
-  ['Shading', 'Normals, Phong lighting, the shader idea'],
-  ['Textures', 'UV coordinates, diffuse and specular maps'],
-  ['Tangent space', 'Normal mapping'],
-  ['Shadow mapping', 'Rendering from the light, depth comparison'],
+  ['Filling a triangle', 'Edge functions vs. scanlines'],
+  ['Barycentric coordinates', 'Blending values across a triangle'],
+  ['Hidden surfaces', 'The z-buffer, back-face culling'],
+  ['Transforms as matrices', 'Scale, rotate, translate, combine'],
+  ['Perspective projection', 'Similar triangles, dividing by depth'],
+  ['A real camera', 'Homogeneous coordinates, look-at, viewport'],
+  ['Clipping', 'What to do with things behind the camera'],
+  ['Light and shading', 'Normals, diffuse, specular, shaders'],
+  ['Textures', 'UVs, perspective-correct interpolation'],
+  ['Normal mapping', 'Tangent space'],
+  ['Shadow mapping', 'Rendering from the light'],
   ['Ambient occlusion', 'Screen-space AO'],
   ['Bonus: toon shading', 'Quantized lighting and outlines'],
 ];
 const p2 = [
-  ['Hello GPU', 'WebGL2 context, buffers, the first triangle'],
-  ['Shaders for real', 'Vertex and fragment shaders in GLSL'],
-  ['Transforms on the GPU', 'Uniforms, the same matrices from Part 1'],
-  ['Depth, textures, lighting', 'What the hardware does for us now'],
-  ['Shadows and beyond', 'Framebuffers as render targets'],
+  ['Hello GPU', 'Buffers and the first triangle'],
+  ['Shaders as programs', 'Vertex and fragment shaders'],
+  ['Transforms on the GPU', 'The matrices from Part 1, uploaded'],
+  ['Textures on the GPU', 'Samplers and filtering'],
+  ['Lighting on the GPU', 'One light, then many'],
+  ['Normal maps on the GPU', 'Bumpiness'],
+  ['Shadows on the GPU', 'Render targets and depth maps'],
 ];
 const row = ([t, d, href], i) => href
-  ? `<a class="lesson" href="${href}"><b>${i + 1}</b><span><strong>${t}</strong><br><em>${d}</em></span><span>Open</span></a>`
-  : `<div class="lesson todo"><b>${i + 1}</b><span><strong>${t}</strong><br><em>${d}</em></span><span class="note">Soon</span></div>`;
+  ? `<a class="lesson" href="${href}"><b>${i}</b><span><strong>${t}</strong><br><em>${d}</em></span><span>Open</span></a>`
+  : `<div class="lesson todo"><b>${i}</b><span><strong>${t}</strong><br><em>${d}</em></span><span class="note">Soon</span></div>`;
 document.getElementById('p1').innerHTML = p1.map(row).join('');
-document.getElementById('p2').innerHTML = p2.map(row).join('');
+document.getElementById('p2').innerHTML = p2.map((r, i) => row(r, i + 15)).join('');
 }
 </script>
 </body>
