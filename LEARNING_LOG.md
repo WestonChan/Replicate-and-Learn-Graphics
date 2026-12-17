@@ -16,10 +16,10 @@ Evidence links to the quiz record in [quizzes/](quizzes/).
 
 | Idea | Status | Evidence |
 | --- | --- | --- |
-| JavaScript basics: functions, arrays, loops, ES modules | untested | |
-| Typed arrays (`Uint8ClampedArray`) | untested | |
-| 2D coordinates, slope of a line | untested | |
-| Vectors (add, subtract, scale) | untested | |
+| Coordinates on a 2D grid; slope of a line | untested | |
+| Vectors: add, subtract, scale | untested | |
+| Mapping a 2D grid to 1D memory (row-major layout) | untested | |
+| Representing colour as numbers (RGB, bytes) | untested | |
 
 ## Part 1: software rasterizer
 

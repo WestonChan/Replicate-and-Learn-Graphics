@@ -40,6 +40,11 @@ models/               3D models (see models/CREDITS.md)
 
 ## Rules for this repo
 
+- **Theory first, language second.** Each lesson explains the idea with
+  math, diagrams and pseudocode; the JavaScript is only the vehicle that
+  makes it run in a browser. What you learn should carry to any language
+  or API.
+
 - No graphics libraries and no browser drawing APIs in Part 1. The only
   browser call is `putImageData`, which copies our finished pixels to the
   screen, the same role tinyrenderer gives to writing a `.tga` file.
