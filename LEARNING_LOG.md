@@ -1,32 +1,37 @@
 # Learning log
 
-What each lesson teaches, so later lessons only build on things already
-covered. Status: **new** = introduced in a lesson, not yet confirmed;
-**known** = you already knew it (skip-worthy); **learned** = you worked
-through it.
+What each lesson teaches, and how well each idea is understood, so later
+lessons only build on solid ground.
 
-## Assumed before starting
+Status values:
+- **untested**: not yet checked
+- **known**: shown in a quiz before the lesson (lesson part becomes a recap)
+- **shaky**: partly right in a quiz; the lesson covers it in full
+- **new**: not known; the lesson teaches it
+- **learned**: passed a quiz after the lesson
 
-To confirm. Mark anything here that is not actually familiar.
+Evidence links to the quiz record in [quizzes/](quizzes/).
 
-| Idea | Status |
-| --- | --- |
-| JavaScript basics: functions, arrays, loops, ES modules | ? |
-| Typed arrays (`Uint8ClampedArray`) | ? |
-| 2D coordinates, slope of a line | ? |
-| Vectors (add, subtract, scale) | ? |
+## Prerequisites (lesson 0 if needed)
+
+| Idea | Status | Evidence |
+| --- | --- | --- |
+| JavaScript basics: functions, arrays, loops, ES modules | untested | |
+| Typed arrays (`Uint8ClampedArray`) | untested | |
+| 2D coordinates, slope of a line | untested | |
+| Vectors (add, subtract, scale) | untested | |
 
 ## Part 1: software rasterizer
 
 ### Lesson 1: drawing a line
 
-| Idea | Status |
-| --- | --- |
-| Framebuffer: an image is an array of RGBA bytes | new |
-| Origin at bottom-left; flipping y into memory order | new |
-| Rasterization: math shape to set of pixels | new |
-| Linear interpolation `a + (b - a) * t` | new |
-| Stepping along the longer axis (steep lines, transpose) | new |
-| Bresenham's algorithm: incremental integer error | new |
-| `.obj` files: `v` and `f` lines, 1-based indices | new |
-| Orthographic projection by dropping z | new |
+| Idea | Status | Evidence |
+| --- | --- | --- |
+| Framebuffer: an image is an array of RGBA bytes | untested | |
+| Origin at bottom-left; flipping y into memory order | untested | |
+| Rasterization: math shape to set of pixels | untested | |
+| Linear interpolation `a + (b - a) * t` | untested | |
+| Stepping along the longer axis (steep lines, transpose) | untested | |
+| Bresenham's algorithm: incremental integer error | untested | |
+| `.obj` files: `v` and `f` lines, 1-based indices | untested | |
+| Orthographic projection by dropping z | untested | |
