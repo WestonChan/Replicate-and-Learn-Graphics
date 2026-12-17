@@ -7,9 +7,13 @@ browser, one small step at a time, then move it onto the GPU.
   array, following Dmitry Sokolov's [tinyrenderer](https://haqr.eu/tinyrenderer/)
   course (originally C++), the course most often recommended for learning
   how rasterization works.
-- **Part 2: the same pipeline on the GPU** with WebGL2, after Part 1 is done,
-  drawing on [LearnOpenGL](https://learnopengl.com/) and
-  [WebGL2 Fundamentals](https://webgl2fundamentals.org/).
+- **Part 2: the same pipeline on the GPU** with WebGL2, following the
+  lesson order of Catlike Coding's
+  [Rendering](https://catlikecoding.com/unity/tutorials/rendering/) series
+  (Unity) with [LearnOpenGL](https://learnopengl.com/) for the raw API.
+
+Every lesson also compares how other well-known sources teach the same idea.
+See [SOURCES.md](SOURCES.md) for the full comparison.
 
 Each lesson only uses ideas from earlier lessons. New ideas are listed at the
 end of each lesson and in [LEARNING_LOG.md](LEARNING_LOG.md).
