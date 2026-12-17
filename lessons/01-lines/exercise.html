@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 exercise</title>
+<meta name="claude:search" content="Exercise checker for lesson 1 of a from-scratch graphics course. Draws a triangle and a fan of lines with the learner's own line function and highlights every pixel that differs from a correct reference.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Space+Grotesk:wght@600&display=swap">
+<link rel="stylesheet" href="../../lib/style.css">
+</head>
+<body>
+<div class="strip"><div class="wrap"><a href="index.html">← Lesson 1</a><span>Exercise: your own line</span></div></div>
+<section style="border-top:0">
+  <div class="wrap grid2">
+    <div>
+      <h1>Your line vs. the reference</h1>
+      <p>Edit <code>exercise.js</code> and reload. White pixels match attempt 3. <strong style="color:#ff4d2e">Red</strong> pixels are ones you lit that the reference did not; <strong style="color:#4080ff">blue</strong> are ones you missed. Pixels on an exact halfway tie may differ and still be fine.</p>
+      <div class="readout" id="out"></div>
+    </div>
+    <div><canvas class="px" id="c"></canvas></div>
+  </div>
+</section>
+<script type="module">
+import { Framebuffer, WHITE, RED, BLUE } from '../../lib/framebuffer.js';
+import { line3 } from './lines.js';
+import { myLine } from './exercise.js';
+{
+const N = 64, mine = new Framebuffer(N, N), ref = new Framebuffer(N, N), view = new Framebuffer(N, N);
+const segs = [[7, 3, 12, 37], [62, 53, 12, 37], [62, 53, 7, 3], [32, 32, 63, 40], [32, 32, 40, 63], [32, 32, 0, 45], [32, 32, 20, 0], [32, 32, 63, 0], [5, 60, 30, 58]];
+for (const s of segs) { myLine(...s, mine, WHITE); line3(...s, ref, WHITE); }
+let extra = 0, missed = 0, same = 0;
+for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+  const m = mine.get(x, y)[0] > 0, r = ref.get(x, y)[0] > 0;
+  if (m && r) { view.set(x, y, WHITE); same++; }
+  else if (m) { view.set(x, y, RED); extra++; }
+  else if (r) { view.set(x, y, BLUE); missed++; }
+}
+view.show(document.getElementById('c'));
+document.getElementById('out').textContent = `matching: ${same}\nextra (red): ${extra}\nmissed (blue): ${missed}`;
+document.getElementById('out').style.whiteSpace = 'pre';
+}
+</script>
+</body>
+</html>

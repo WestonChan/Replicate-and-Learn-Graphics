@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1: drawing a line</title>
+<meta name="claude:search" content="An interactive lesson on drawing a line segment pixel by pixel, the first step of building a software renderer from scratch. Drag the endpoints on a zoomed 64 by 64 pixel grid and switch between four line algorithms, ending with Bresenham's. Also renders a wireframe 3D head and benchmarks the algorithms. Similar to the tinyrenderer course, in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Space+Grotesk:wght@600&display=swap">
+<link rel="stylesheet" href="../../lib/style.css">
+</head>
+<body>
+<div class="strip"><div class="wrap"><a href="../../index.html">Graphics pipeline from scratch</a><span>Part 1 · Lesson 1 · Drawing a line</span></div></div>
+
+<section style="border-top:0">
+  <div class="wrap grid2">
+    <div>
+      <h1>Lesson 1: drawing a line, one pixel at a time</h1>
+      <p>A screen is a grid of squares. A line in math is infinitely thin. Drawing a line means choosing <em>which squares</em> to light up so the result looks straight. Here are four attempts, each fixing the flaw in the one before. <strong>Drag the red and blue dots</strong> on the grid and switch attempts to see the flaws yourself. The thin blue stroke is the ideal line.</p>
+      <div class="tabs" id="tabs"></div>
+      <h3 id="aTitle"></h3>
+      <div id="aText"></div>
+      <pre><code id="aCode"></code></pre>
+    </div>
+    <div>
+      <div class="stage" id="stage">
+        <canvas class="px" id="hero"></canvas>
+        <svg viewBox="0 0 64 64" id="overlay"></svg>
+      </div>
+      <div class="readout" id="heroInfo"></div>
+      <div class="tabs">
+        <button id="presetSteep">Try a steep line</button>
+        <button id="presetLong">Try a long line</button>
+        <button id="presetFlat">Try a gentle line</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="zone">
+  <div class="wrap grid2">
+    <div>
+      <h2>The canvas is just an array of numbers</h2>
+      <p>Before drawing lines we need somewhere to draw. A <strong>framebuffer</strong> is a block of memory with 4 bytes per pixel: red, green, blue, alpha. A 64 × 64 image is 64 × 64 × 4 = 16,384 numbers in a row. Rendering, all of it, is deciding what numbers to write there.</p>
+      <p>Two conventions matter. Pixel <code>(0, 0)</code> is the <strong>bottom-left</strong>, with y going up, like a math graph. But memory starts at the <strong>top</strong> row, so the index formula flips y once. Hover the grid to see where each pixel lives.</p>
+      <pre><code id="fbCode"></code></pre>
+      <p class="note">We never use the browser's own line or shape drawing. The only browser call is <code>putImageData</code>, which says "here are my pixels, show them". Tinyrenderer does the same by writing a .tga image file.</p>
+    </div>
+    <div>
+      <canvas class="px" id="pixels"></canvas>
+      <div class="readout" id="pxInfo">Hover a pixel.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Same triangle, four algorithms</h2>
+    <p>Each card draws the triangle from the course: corners at (7, 3), (12, 37) and (62, 53), drawn as blue, green and yellow lines. Then it draws the yellow side again in red, <strong>in the opposite direction</strong>. A correct algorithm gives the same pixels either way, so the red should exactly cover the yellow.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="zone">
+  <div class="wrap grid2">
+    <div>
+      <h2>Homework from the course: a wireframe</h2>
+      <p>With a working line, we can draw a 3D model. The model is a list of triangles from an <code>.obj</code> file. For now we <strong>ignore depth</strong>: take each corner's x and y (which run from −1 to 1), stretch them to fill the 800 × 800 image, and draw the three edges. Throwing away z like this is called an <em>orthographic projection</em> along the z-axis. Proper cameras come in lessons 5 and 6.</p>
+      <pre><code id="wireCode"></code></pre>
+      <div class="readout" id="wireInfo">Loading model…</div>
+    </div>
+    <div><canvas class="px" id="wire"></canvas></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid2">
+    <div>
+      <h2>Is Bresenham actually faster?</h2>
+      <p>Attempts 3 and 4 light up (almost) the same pixels. Attempt 4 exists because in 1962 division and fractions were expensive. Modern CPUs and JavaScript engines make the gap much smaller, so measure instead of assuming. This runs every attempt on the same 300,000 random lines in a 64 × 64 image.</p>
+      <button id="bench">Run the benchmark</button>
+      <div class="bars" id="bars"></div>
+      <p class="note" id="benchNote" style="margin-top:12px">Attempt 1 is fast but wrong, so its time does not count for much.</p>
+    </div>
+    <div>
+      <h2>Your turn</h2>
+      <ol class="steps">
+        <li>Without looking at <code>lines.js</code>, write your own <code>myLine</code> in <code>lessons/01-lines/exercise.js</code> and open <code>exercise.html</code>. It draws the triangle with yours and marks every pixel that differs from attempt 3.</li>
+        <li>Change attempt 1's step from <code>0.02</code> to <code>0.001</code>. The gaps vanish. Why is that still a bad fix? (Hint: count how many times a short line sets the same pixel.)</li>
+        <li>In the wireframe, multiply each y by −1 before drawing. What happens, and why?</li>
+        <li>Draw the wireframe with attempt 2. Which parts of the face break up, and why those?</li>
+      </ol>
+      <h3>New ideas in this lesson</h3>
+      <ul class="log">
+        <li><strong>Framebuffer</strong>: an image is an array; drawing is writing into it.</li>
+        <li><strong>Rasterization</strong>: turning a shape described by math into a set of pixels.</li>
+        <li><strong>Linear interpolation</strong>: <code>a + (b − a) · t</code> for t from 0 to 1.</li>
+        <li><strong>Slope and steepness</strong>: step along the longer axis to avoid gaps.</li>
+        <li><strong>Bresenham's algorithm</strong>: incremental integer error instead of division.</li>
+        <li><strong>OBJ files</strong>: vertices (<code>v</code>) and faces (<code>f</code>, 1-based indices).</li>
+        <li><strong>Orthographic projection</strong> (the simplest kind): drop z, scale x and y to the screen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="zone">
+  <div class="wrap">
+    <p class="note">Based on <a href="https://haqr.eu/tinyrenderer/bresenham/">Bresenham's line drawing</a> from Dmitry Sokolov's tinyrenderer course, rewritten in JavaScript for the browser. Head model © 2007 Vidar Rapp, used with permission for the course.</p>
+  </div>
+</section>
+
+<script type="module">
+import { Framebuffer, BLACK, WHITE, RED, GREEN, BLUE, YELLOW } from '../../lib/framebuffer.js';
+import { loadObj } from '../../lib/obj.js';
+import { attempts } from './lines.js';
+{
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+const info = [
+  { name: 'Attempt 1', title: 'Attempt 1: step along the line in fixed amounts',
+    text: `<p>Pick a fraction <code>t</code> that runs from 0 to 1. At each t, the point <code>a + (b − a) · t</code> is somewhere on the line, so round it to a pixel and light it. This is <strong>linear interpolation</strong>, and you will see it in every lesson from here on.</p>
+           <p class="flaw">The flaw: t always moves in steps of 0.02, so every line gets 50 dots. A long line has gaps between them; a short line lights the same pixel many times. Drag the dots far apart.</p>` },
+  { name: 'Attempt 2', title: 'Attempt 2: one pixel per column',
+    text: `<p>Instead of a made-up step size, step along x one pixel at a time and compute y from x. Each column gets exactly one dot. We also swap the ends so we always walk left to right.</p>
+           <p class="flaw">The flaw: a steep line is tall and thin. It crosses many rows but only a few columns, and one dot per column leaves gaps. Try the steep preset.</p>` },
+  { name: 'Attempt 3', title: 'Attempt 3: walk along the longer side',
+    text: `<p>If the line is steep, swap x and y (a <strong>transpose</strong>). Now it is a gentle line, which attempt 2 handles. When plotting, swap them back. Every line now gets one dot per step along its longer axis, which is exactly as many as it needs.</p>
+           <p class="ok">This is correct. Try to break it.</p>` },
+  { name: 'Bresenham', title: 'Attempt 4: Bresenham, no division',
+    text: `<p>Same pixels as attempt 3, computed differently. Walking along x, the ideal line's y creeps up by the slope each step. Instead of computing y with a division, keep a running <strong>error</strong>: how far the true line is above the current row. When it passes half a pixel, move up a row and subtract one.</p>
+           <p>Everything is multiplied by <code>2 · dx</code>, so "half a pixel" and "the slope" become whole numbers and the loop only adds and compares integers.</p>
+           <p class="note">One honest difference from attempt 3: when the ideal line passes <em>exactly</em> halfway between two pixels, the two attempts can break the tie in opposite directions. Both choices are equally correct.</p>` },
+];
+
+// ---------- hero: draggable line on a 64x64 grid ----------
+const N = 64;
+const heroFb = new Framebuffer(N, N);
+let cur = 3;
+let pts = { a: [8, 10], b: [55, 41] };
+
+function drawHero() {
+  heroFb.clear(BLACK);
+  const [ax, ay] = pts.a, [bx, by] = pts.b;
+  attempts[cur](ax, ay, bx, by, heroFb, WHITE);
+  let lit = 0;
+  for (let i = 0; i < heroFb.pixels.length; i += 4) if (heroFb.pixels[i]) lit++;
+  heroFb.set(ax, ay, RED);
+  heroFb.set(bx, by, BLUE);
+  heroFb.show($('hero'));
+  const Y = y => N - y - 0.5;
+  $('overlay').innerHTML =
+    `<line x1="${ax + .5}" y1="${Y(ay)}" x2="${bx + .5}" y2="${Y(by)}" stroke="#7d9bff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+  const need = Math.max(Math.abs(bx - ax), Math.abs(by - ay)) + 1;
+  $('heroInfo').textContent =
+    `a = (${ax}, ${ay})   b = (${bx}, ${by})\npixels lit: ${lit}   a gap-free line needs: ${need}`;
+  $('heroInfo').style.whiteSpace = 'pre';
+}
+
+function selectAttempt(i) {
+  cur = i;
+  $('tabs').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  $('aTitle').textContent = info[i].title;
+  $('aText').innerHTML = info[i].text;
+  $('aCode').textContent = attempts[i].toString();
+  drawHero();
+}
+$('tabs').innerHTML = info.map((a, i) => `<button data-i="${i}">${a.name}</button>`).join('');
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) selectAttempt(+b.dataset.i); });
+
+let dragging = null;
+function toPixel(e) {
+  const r = $('hero').getBoundingClientRect();
+  const x = Math.floor((e.clientX - r.left) / r.width * N);
+  const y = N - 1 - Math.floor((e.clientY - r.top) / r.height * N);
+  return [Math.max(0, Math.min(N - 1, x)), Math.max(0, Math.min(N - 1, y))];
+}
+$('stage').addEventListener('pointerdown', e => {
+  const p = toPixel(e);
+  const d = k => (pts[k][0] - p[0]) ** 2 + (pts[k][1] - p[1]) ** 2;
+  dragging = d('a') <= d('b') ? 'a' : 'b';
+  pts[dragging] = p;
+  $('stage').setPointerCapture(e.pointerId);
+  drawHero();
+});
+$('stage').addEventListener('pointermove', e => { if (dragging) { pts[dragging] = toPixel(e); drawHero(); } });
+$('stage').addEventListener('pointerup', () => { dragging = null; });
+$('presetSteep').onclick = () => { pts = { a: [20, 4], b: [31, 60] }; drawHero(); };
+$('presetLong').onclick  = () => { pts = { a: [2, 5], b: [61, 58] }; drawHero(); };
+$('presetFlat').onclick  = () => { pts = { a: [3, 20], b: [60, 34] }; drawHero(); };
+selectAttempt(0);
+
+// ---------- framebuffer explorer ----------
+const pxFb = new Framebuffer(N, N);
+const three = [[7, 3], [12, 37], [62, 53]];
+three.forEach(([x, y]) => pxFb.set(x, y, WHITE));
+pxFb.show($('pixels'));
+$('fbCode').textContent =
+`index(x, y) {
+  return ((this.height - 1 - y) * this.width + x) * 4;
+}`;
+$('pixels').addEventListener('pointermove', e => {
+  const r = $('pixels').getBoundingClientRect();
+  const x = Math.floor((e.clientX - r.left) / r.width * N);
+  const y = N - 1 - Math.floor((e.clientY - r.top) / r.height * N);
+  if (x < 0 || x >= N || y < 0 || y >= N) return;
+  const i = pxFb.index(x, y);
+  const c = pxFb.get(x, y);
+  $('pxInfo').textContent = `pixel (${x}, ${y})  ->  memory row ${N - 1 - y}\nbytes [${i} .. ${i + 3}] = [${c.join(', ')}, 255]`;
+  $('pxInfo').style.whiteSpace = 'pre';
+});
+
+// ---------- four cards ----------
+$('cards').innerHTML = info.map((a, i) => `<div class="card"><canvas class="px" id="card${i}"></canvas><h3>${a.name}</h3><p class="note" id="cardNote${i}"></p></div>`).join('');
+attempts.forEach((line, i) => {
+  const fb = new Framebuffer(N, N);
+  const [[ax, ay], [bx, by], [cx, cy]] = three;
+  line(ax, ay, bx, by, fb, BLUE);
+  line(cx, cy, bx, by, fb, GREEN);
+  line(cx, cy, ax, ay, fb, YELLOW);
+  line(ax, ay, cx, cy, fb, RED);
+  let yellowLeft = 0;
+  for (let p = 0; p < fb.pixels.length; p += 4)
+    if (fb.pixels[p] === YELLOW[0] && fb.pixels[p + 1] === YELLOW[1] && fb.pixels[p + 2] === 0) yellowLeft++;
+  three.forEach(([x, y]) => fb.set(x, y, WHITE));
+  fb.show($('card' + i));
+  $('cardNote' + i).textContent = yellowLeft
+    ? `${yellowLeft} yellow pixels peek out: drawing a→c and c→a gave different pixels.`
+    : 'Red fully covers yellow: the direction does not matter.';
+  if (i === 1) $('cardNote1').textContent += ' But the steep blue side breaks into dashes.';
+});
+
+// ---------- wireframe ----------
+function drawWireframe(model, fb, line) {
+  const W = fb.width, H = fb.height;
+  // x, y in [-1, 1]  ->  pixel coordinates in [0, W) and [0, H)
+  const toScreen = v => [Math.round((v[0] + 1) * W / 2), Math.round((v[1] + 1) * H / 2)];
+  for (const [i, j, k] of model.faces) {
+    const [ax, ay] = toScreen(model.verts[i]);
+    const [bx, by] = toScreen(model.verts[j]);
+    const [cx, cy] = toScreen(model.verts[k]);
+    line(ax, ay, bx, by, fb, WHITE);
+    line(bx, by, cx, cy, fb, WHITE);
+    line(cx, cy, ax, ay, fb, WHITE);
+  }
+}
+$('wireCode').textContent = drawWireframe.toString();
+loadObj('../../models/african_head.obj').then(model => {
+  const fb = new Framebuffer(800, 800);
+  const t0 = performance.now();
+  drawWireframe(model, fb, attempts[3]);
+  const ms = performance.now() - t0;
+  fb.show($('wire'));
+  $('wireInfo').textContent = `${model.verts.length} vertices, ${model.faces.length} triangles, ${model.faces.length * 3} lines drawn in ${ms.toFixed(1)} ms`;
+}).catch(err => { $('wireInfo').textContent = String(err); });
+
+// ---------- benchmark ----------
+$('bench').addEventListener('click', () => {
+  $('bench').disabled = true;
+  $('bars').textContent = 'Running…';
+  setTimeout(() => {
+    const fb = new Framebuffer(N, N);
+    const L = 300000, coords = new Int32Array(L * 4);
+    for (let i = 0; i < coords.length; i++) coords[i] = Math.floor(Math.random() * N);
+    const times = attempts.map(line => {
+      const t0 = performance.now();
+      for (let i = 0; i < coords.length; i += 4) line(coords[i], coords[i + 1], coords[i + 2], coords[i + 3], fb, WHITE);
+      return performance.now() - t0;
+    });
+    const max = Math.max(...times);
+    $('bars').innerHTML = times.map((t, i) =>
+      `<div class="bar"><span>${info[i].name}</span><i style="width:${(t / max * 100).toFixed(1)}%"></i><b>${t.toFixed(0)} ms</b></div>`).join('');
+    $('bench').disabled = false;
+  }, 30);
+});
+}
+</script>
+</body>
+</html>
