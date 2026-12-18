@@ -1,6 +1,7 @@
 # Curriculum
 
-One path through the graphics pipeline, built by picking the best source for
+One path through the graphics pipeline (a draft; each lesson is re-researched
+before it is built, see [PROCESS.md](PROCESS.md)), built by picking the best source for
 each idea and ordering lessons so each one only needs what came before. The
 order is a draft: it changes as quizzes show what is already known or what
 needs more time. See [SOURCES.md](SOURCES.md) for what each source is like.
