@@ -14,6 +14,10 @@ teach the same idea and where they disagree.
 | [Catlike Coding: Rendering](https://catlikecoding.com/unity/tutorials/rendering/) | GPU inside Unity | C# / HLSL | How an engine organises rendering: matrices, shaders, lighting models, render pipelines | Both the rasterizer and much of the GPU API |
 | [GAMES101](https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html) (Lingqi Yan) | University lecture course | C++ assignments | Rigorous theory with lectures and exercises | Hours of lecture per topic |
 
+## Other sources found while researching lessons
+
+- [raw.org, Rasterization algorithms](https://raw.org/book/computer-graphics/rasterization-algorithms/): clear midpoint formulation of Bresenham (lesson 1).
+
 ## Plan
 
 - **Part 1 (software):** tinyrenderer's order. Each lesson adds a
